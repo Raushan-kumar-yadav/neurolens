@@ -1,6 +1,7 @@
 #pragma once 
 #include <neurolens/tensor/tensor.hpp>
 #include <neurolens/module.hpp>
+ 
 
 namespace neurolens { 
 class ReLU :  public Module {
@@ -38,5 +39,14 @@ class Sigmoid : public Module{
     Tensor m_output;
 };
 
+class softmax :public Module{
+    public:
+    softmax()=default;
+    neurolens::Tensor forward(const neurolens::Tensor& x) override;
+    neurolens::Tensor backward(const neurolens::Tensor& grad_output) override;
 
+    private:
+    Tensor output;
+};
+ 
 }
