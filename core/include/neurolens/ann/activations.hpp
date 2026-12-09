@@ -46,7 +46,7 @@ class softmax :public Module{
     neurolens::Tensor backward(const neurolens::Tensor& grad_output) override;
 
     private:
-    Tensor output;
+    Tensor m_output;
 };
  
 }

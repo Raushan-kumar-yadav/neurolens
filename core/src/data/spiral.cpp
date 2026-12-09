@@ -24,17 +24,16 @@ std::vector<Point> make_spiral(int num_points, int classes, float noise, float t
     points.reserve(static_cast<std::size_t>(points_per_class) * classes);
 
     for (int k = 0; k < classes; ++k) {
-        // each arm starts at an evenly spaced angle around the circle
+ 
         float class_offset = k * (2.0f * std::numbers::pi_v<float> / classes);
 
         for (int p = 0; p < points_per_class; ++p) {
             // sqrt of a uniform value spreads points evenly over the disc
             float r = std::sqrt(unit(gen)) * max_radius;
 
-            // the further from the centre, the more the arm has turned
-            float theta = (r / max_radius) * twist_amount + class_offset;
+             float theta = (r / max_radius) * twist_amount + class_offset;
 
-            // polar -> cartesian, plus noise
+ 
             float x = r * std::cos(theta) + add_jitter();
             float y = r * std::sin(theta) + add_jitter();
 

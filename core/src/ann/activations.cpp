@@ -59,6 +59,16 @@ neurolens::Tensor neurolens::Sigmoid::backward(const Tensor& grad_out) {
     }
     return grad_in;
 }
+neurolens::Tensor neurolens::softmax::backward(const neurolens::Tensor& grad_output){
+
+    
+
+
+
+
+
+} ;
+
 
 neurolens::Tensor neurolens::softmax::forward(const neurolens::Tensor& x) {
     const std::size_t c = static_cast<std::size_t>(x.dim(x.rank() - 1));  // classes
@@ -69,7 +79,7 @@ neurolens::Tensor neurolens::softmax::forward(const neurolens::Tensor& x) {
     for (std::size_t n = 0; n < rows; ++n) {
         const std::size_t start = n * c;   // where this row begins
 
-        // biggest value in the row
+   
         float m = x[start];
         for (std::size_t k = 1; k < c; ++k) {
             m = std::max(m, x[start + k]);
@@ -88,11 +98,11 @@ neurolens::Tensor neurolens::softmax::forward(const neurolens::Tensor& x) {
         }
     }
 
-    output = out;    
+    m_output = out;    
     return out;
 }
 
-// Backward pass uses cached m_output (y)
+// Backward pass cached m_output (y)
 neurolens::Tensor neurolens::Tanh::backward(const Tensor& grad_out) {
     Tensor grad_in(grad_out.shape());
     for (std::size_t i = 0; i < grad_out.size(); ++i) {
